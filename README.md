@@ -1,27 +1,62 @@
-# ToDoList
+# Lista de Tarefas
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.0.
+Aplicação web para organizar tarefas do dia a dia, feita com Angular. Permite adicionar, editar, concluir e excluir tarefas em uma interface simples e direta.
 
-## Development server
+## Imagens da aplicação
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+| Tela inicial | Adicionando uma tarefa | Lista de tarefas |
+| :---: | :---: | :---: |
+| ![Tela inicial com a lista vazia](docs/images/01-tela-inicial.png) | ![Campo de texto com uma nova tarefa digitada](docs/images/02-adicionando-tarefa.png) | ![Lista com três tarefas pendentes e uma concluída](docs/images/03-lista-de-tarefas.png) |
 
-## Code scaffolding
+**Confirmação antes de excluir**
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+![Mensagem pedindo confirmação para excluir uma tarefa](docs/images/04-confirmacao-exclusao.png)
 
-## Build
+## Funcionalidades
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+- Adicionar uma tarefa digitando o texto e pressionando **Enter** (textos vazios são ignorados).
+- Editar uma tarefa diretamente na lista.
+- Marcar uma tarefa como concluída: o texto fica riscado e o item vai para o fim da lista.
+- Excluir uma tarefa pelo ícone da lixeira, com confirmação.
+- Excluir todas as tarefas de uma vez, com confirmação.
+- Sugerir a exclusão quando o texto de uma tarefa é apagado.
 
-## Running unit tests
+> **Limitação conhecida:** as tarefas ainda não são recuperadas ao recarregar a página.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tecnologias utilizadas
 
-## Running end-to-end tests
+- [Angular](https://angular.io/) 15
+- [TypeScript](https://www.typescriptlang.org/) 4.9
+- [RxJS](https://rxjs.dev/) 7.8
+- SCSS
+- [Jasmine](https://jasmine.github.io/) e [Karma](https://karma-runner.github.io/) para testes unitários
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Como executar
 
-## Further help
+Pré-requisitos: [Git](https://git-scm.com/) e [Node.js](https://nodejs.org/) com npm. O Angular 15 suporta oficialmente o Node.js 14.20, 16.13 ou 18.10 (ou versões posteriores dessas mesmas linhas).
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+git clone https://github.com/LucasCordeiroSERAFIM/ListadeTarefasAngular.git
+cd ListadeTarefasAngular
+npm install
+npm start
+```
+
+Depois, acesse <http://localhost:4200>.
+
+Se a porta 4200 já estiver em uso, escolha outra:
+
+```bash
+npm start -- --port 4201
+```
+
+### Outros comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run build` | Gera a versão de produção na pasta `dist/` |
+| `npm test` | Executa os testes unitários |
+
+## Demonstração online
+
+Ainda não disponível. Por enquanto, siga as instruções acima para executar o projeto localmente.
