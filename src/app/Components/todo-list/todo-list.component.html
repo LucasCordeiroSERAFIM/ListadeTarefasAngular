@@ -6,8 +6,11 @@
         <input type="checkbox" [(ngModel)]="item.checked">
 
         <!--input com o item da lista  para edição ou exclusao individual-->
-        <input type="text" (keyup)="validationInput(item.task, i)" [(ngModel)]="item.task"
-          [ngClass]="{'checked': item.checked}">
+        <!--o data-texto faz o campo crescer junto com o texto (ver scss)-->
+        <div class="task-text" [attr.data-texto]="item.task" [ngClass]="{'checked': item.checked}">
+          <textarea rows="1" aria-label="Editar tarefa" (keydown.enter)="$event.preventDefault()"
+            (keyup)="validationInput(item.task, i)" [(ngModel)]="item.task"></textarea>
+        </div>
   
         <button (click)="deleteItemTaskList(i)">
             <img src="assets/icons/icon-trash.svg">

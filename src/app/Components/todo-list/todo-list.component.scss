@@ -29,16 +29,40 @@ section{
           &[type="checkbox"]{
             width: 5%;
           }
-          &[type="text"]{
-            width: 80%;
+        }
+  
+        // o ::after repete o texto e define a altura; o textarea ocupa o mesmo espaço
+        .task-text{
+          display: grid;
+          width: 80%;
+  
+          &::after{
+            content: attr(data-texto) " ";
+            visibility: hidden;
+          }
+  
+          &::after, textarea{
+            grid-area: 1 / 1;
+            min-width: 0;
             padding: 5px 10px;
             border: none;
+            box-sizing: border-box;
   
             font-size: 16px;
+            line-height: 1.3;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+          }
+  
+          textarea{
+            resize: none;
+            overflow: hidden;
+            background: none;
             color: $primary-text-color;
-            &.checked{
-              text-decoration: line-through;
-            }
+          }
+  
+          &.checked textarea{
+            text-decoration: line-through;
           }
         }
   

@@ -8,7 +8,7 @@ import { TaskList } from 'src/app/interface/task-list';
 })
 export class TodoListComponent {
   //array de itens da lista do tipo da interface
-  public taskList: Array<TaskList> = JSON.parse(localStorage.getItem("ListaLocalStorage") || '[]');
+  public taskList: Array<TaskList> = JSON.parse(localStorage.getItem('list') || '[]');
   constructor() { }
 
   ngDoCheck() {

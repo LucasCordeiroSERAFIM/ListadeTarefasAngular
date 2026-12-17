@@ -20,8 +20,8 @@ Aplicação web para organizar tarefas do dia a dia, feita com Angular. Permite 
 - Excluir uma tarefa pelo ícone da lixeira, com confirmação.
 - Excluir todas as tarefas de uma vez, com confirmação.
 - Sugerir a exclusão quando o texto de uma tarefa é apagado.
-
-> **Limitação conhecida:** as tarefas ainda não são recuperadas ao recarregar a página.
+- Manter as tarefas salvas no navegador (`localStorage`), mesmo após recarregar a página.
+- Quebrar automaticamente a linha de tarefas com texto longo.
 
 ## Tecnologias utilizadas
 
